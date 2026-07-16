@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" role="img" aria-label="Pawan Hans Limited logo">
+  <rect width="400" height="120" rx="20" fill="#0d3b66"/>
+  <circle cx="78" cy="60" r="34" fill="#f4a261"/>
+  <path d="M58 60c0-12 10-22 22-22 8 0 16 4 20 11l-9 5c-2-4-7-7-11-7-7 0-13 6-13 13s6 13 13 13c4 0 8-2 11-7l9 5c-4 7-12 11-20 11-12 0-22-10-22-22z" fill="#fff"/>
+  <path d="M116 34h30l14 26 14-26h30v52h-18V58l-13 24h-13l-13-24v28h-17z" fill="#fff"/>
+  <text x="170" y="92" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" fill="#f8fbff">PAWAN HANS LIMITED</text>
+</svg>

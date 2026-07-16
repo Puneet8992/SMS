@@ -1,0 +1,165 @@
+@page
+@model SafetyManagementSystem.Pages.IndexModel
+
+<div class="hero-card card shadow-sm border-0">
+    <div>
+        <p class="eyebrow">Pawan Hans Limited</p>
+        <h2 class="h3 mb-2">Safety Hazard Reporting Portal</h2>
+        <p class="mb-0 text-muted">Submit operational safety concerns, incidents, or hazards securely and keep them linked to your database records.</p>
+    </div>
+    <div class="hero-badge">Secure • Trackable • Auditable</div>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.StatusMessage))
+{
+    <div class="alert alert-success" role="alert">@Model.StatusMessage</div>
+}
+
+<form method="post" enctype="multipart/form-data" class="report-form card border-0 shadow-sm p-4">
+    <div class="section-title">Incident Details</div>
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <label asp-for="Report.DateOfReport" class="form-label"></label>
+            <input asp-for="Report.DateOfReport" type="date" class="form-control" min="2026-01-01" max="2050-12-31" />
+
+            <label asp-for="Report.Time" class="form-label"></label>
+            <input asp-for="Report.Time" class="form-control" />
+
+            <label asp-for="Report.HelipadName" class="form-label"></label>
+            <input asp-for="Report.HelipadName" class="form-control" />
+
+            <label asp-for="Report.Location" class="form-label"></label>
+            <select asp-for="Report.Location" asp-items="Model.LocationOptions" id="LocationSelect" class="form-select"></select>
+            <div id="LocationOtherDiv" style="display:none;" class="mt-2">
+                <label asp-for="Report.LocationOther" class="form-label"></label>
+                <input asp-for="Report.LocationOther" class="form-control" placeholder="Please specify location" />
+            </div>
+
+            <label asp-for="Report.TypeOfReport" class="form-label"></label>
+            <select asp-for="Report.TypeOfReport" asp-items="Model.ReportTypeOptions" class="form-select"></select>
+        </div>
+        <div class="col-lg-6">
+            <label asp-for="Report.Base" class="form-label"></label>
+            <select asp-for="Report.Base" asp-items="Model.BaseOptions" class="form-select"></select>
+
+            <label asp-for="Report.AircraftType" class="form-label"></label>
+            <select asp-for="Report.AircraftType" asp-items="Model.AircraftTypeOptions" id="AircraftTypeSelect" class="form-select"></select>
+            <div id="AircraftTypeOtherDiv" style="display:none;" class="mt-2">
+                <label asp-for="Report.AircraftTypeOther" class="form-label"></label>
+                <input asp-for="Report.AircraftTypeOther" class="form-control" placeholder="Please specify aircraft type" />
+            </div>
+
+            <label asp-for="Report.PhaseOfFlight" class="form-label"></label>
+            <select asp-for="Report.PhaseOfFlight" asp-items="Model.PhaseOfFlightOptions" id="PhaseOfFlightSelect" class="form-select"></select>
+            <div id="PhaseOfFlightOtherDiv" style="display:none;" class="mt-2">
+                <label asp-for="Report.PhaseOfFlightOther" class="form-label"></label>
+                <input asp-for="Report.PhaseOfFlightOther" class="form-control" placeholder="Please specify phase of flight" />
+            </div>
+
+            <label asp-for="Report.Registration" class="form-label"></label>
+            <input asp-for="Report.Registration" class="form-control" readonly />
+        </div>
+    </div>
+
+    <div class="section-title mt-4">Reporter & Hazard Summary</div>
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <label asp-for="Report.ReporterName" class="form-label"></label>
+            <input asp-for="Report.ReporterName" class="form-control" />
+
+            <label asp-for="Report.ReporterContact" class="form-label"></label>
+            <input asp-for="Report.ReporterContact" class="form-control" />
+
+            <label asp-for="Report.ReporterEmail" class="form-label"></label>
+            <input asp-for="Report.ReporterEmail" type="email" class="form-control" />
+
+            <label asp-for="Report.HazardTitle" class="form-label"></label>
+            <input asp-for="Report.HazardTitle" class="form-control" />
+
+            <label asp-for="Report.DescriptionOfHazard" class="form-label"></label>
+            <textarea asp-for="Report.DescriptionOfHazard" rows="4" class="form-control"></textarea>
+
+            <label asp-for="Report.SuggestedAction" class="form-label"></label>
+            <textarea asp-for="Report.SuggestedAction" rows="3" class="form-control"></textarea>
+        </div>
+        <div class="col-lg-6">
+            <label asp-for="Report.Severity" class="form-label"></label>
+            <select asp-for="Report.Severity" asp-items="Model.SeverityOptions" class="form-select"></select>
+
+            <label asp-for="Report.HazardType" class="form-label">Hazard Type</label>
+            <select asp-for="Report.HazardType" asp-items="Model.HazardTypeOptions" id="HazardTypeSelect" class="form-select"></select>
+            <div id="HazardTypeOtherDiv" style="display:none;" class="mt-2">
+                <label asp-for="Report.HazardTypeOther" class="form-label"></label>
+                <input asp-for="Report.HazardTypeOther" class="form-control" placeholder="Please specify hazard type" />
+            </div>
+
+            <label class="form-label">Attachment (optional)</label>
+            <input type="file" name="Attachment" class="form-control" />
+
+            <label asp-for="Report.ActionTakenBySAG" class="form-label"></label>
+            <textarea asp-for="Report.ActionTakenBySAG" rows="3" class="form-control"></textarea>
+
+            <label asp-for="Report.RemarksBySafetyManager" class="form-label"></label>
+            <textarea asp-for="Report.RemarksBySafetyManager" rows="2" class="form-control"></textarea>
+
+            <label asp-for="Report.IsClosed" class="form-label">Status</label>
+            <select asp-for="Report.IsClosed" asp-items="Model.StatusOptions" class="form-select"></select>
+
+            <label asp-for="Report.ClosureFeedback" class="form-label"></label>
+            <textarea asp-for="Report.ClosureFeedback" rows="2" class="form-control"></textarea>
+        </div>
+    </div>
+
+    <div class="form-actions mt-4">
+        <button type="submit" class="btn btn-primary px-4">Submit Hazard Report</button>
+    </div>
+</form>
+
+<script>
+    var aircraftSelect = document.getElementById('AircraftTypeSelect');
+    if (aircraftSelect) {
+        aircraftSelect.addEventListener('change', function() {
+            var otherDiv = document.getElementById('AircraftTypeOtherDiv');
+            otherDiv.style.display = this.value === 'Other' ? 'block' : 'none';
+        });
+    }
+
+    var phaseSelect = document.getElementById('PhaseOfFlightSelect');
+    if (phaseSelect) {
+        phaseSelect.addEventListener('change', function() {
+            var otherDiv = document.getElementById('PhaseOfFlightOtherDiv');
+            otherDiv.style.display = this.value === 'Other' ? 'block' : 'none';
+        });
+    }
+
+    var locationSelect = document.getElementById('LocationSelect');
+    if (locationSelect) {
+        locationSelect.addEventListener('change', function() {
+            var otherDiv = document.getElementById('LocationOtherDiv');
+            otherDiv.style.display = this.value === 'Other' ? 'block' : 'none';
+        });
+    }
+
+    var hazardSelect = document.getElementById('HazardTypeSelect');
+    if (hazardSelect) {
+        hazardSelect.addEventListener('change', function() {
+            var otherDiv = document.getElementById('HazardTypeOtherDiv');
+            otherDiv.style.display = this.value === 'Other' ? 'block' : 'none';
+        });
+    }
+
+    window.addEventListener('load', function() {
+        if (aircraftSelect && aircraftSelect.value === 'Other') {
+            document.getElementById('AircraftTypeOtherDiv').style.display = 'block';
+        }
+        if (phaseSelect && phaseSelect.value === 'Other') {
+            document.getElementById('PhaseOfFlightOtherDiv').style.display = 'block';
+        }
+        if (locationSelect && locationSelect.value === 'Other') {
+            document.getElementById('LocationOtherDiv').style.display = 'block';
+        }
+        if (hazardSelect && hazardSelect.value === 'Other') {
+            document.getElementById('HazardTypeOtherDiv').style.display = 'block';
+        }
+    });
+</script>
