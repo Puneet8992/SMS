@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("HazardReport")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1c6b5ee37c85b9e573583d49b0873febfb44d316")]
 [assembly: System.Reflection.AssemblyProductAttribute("HazardReport")]
 [assembly: System.Reflection.AssemblyTitleAttribute("HazardReport")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
